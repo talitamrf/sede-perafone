@@ -1,0 +1,47 @@
+﻿@model IEnumerable<SedePerafone.Models.Pedidos>
+
+@{
+    ViewData["Title"] = "Pedido";
+}
+
+<h1>Pedidos</h1>
+
+<p>
+    <a class="btn btn-outline-primary" asp-action="Create">Faça um pedido</a>
+</p>
+<table class="table">
+    <thead class="table-secondary">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdCliente)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Fechado)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DataPedido)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdCliente)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fechado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataPedido)
+            </td>
+            <td>
+             <a class="btn btn-primary" asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+             <a class="btn btn-outline-primary" asp-action="Details" asp-route-id="@item.Id">Detalhes</a> |
+             <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Deletar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
